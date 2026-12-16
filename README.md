@@ -1,6 +1,6 @@
-# llm-api-mock-server
+# Local mock server for LLM APIs
 
-A local mock server that speaks the OpenAI (`/v1/chat/completions`, including SSE streaming) and Anthropic (`/v1/messages`) chat APIs, plus a schema-drift checker that keeps the mock honest.
+Test an LLM client locally against OpenAI-style `POST /v1/chat/completions` and Anthropic-style `POST /v1/messages` endpoints. The mock server supports streaming chat completions, and a schema checker flags API drift.
 
 ## Why
 
@@ -15,26 +15,14 @@ This project demonstrates the fix popularized by [CopilotKit/aimock](https://git
 
 | File | Responsibility |
 |---|---|
-| `schemas.py` | Pydantic contracts for OpenAI chat-completion (+ streaming chunk) and Anthropic messages responses — the single source of truth for "what a valid response looks like". |
-| `server.py` | FastAPI mock server. Deterministic replies, correct response envelopes built from `schemas.py`, SSE streaming for the OpenAI endpoint, `/health` probe. |
-| `drift_check.py` | Validates the mock's responses against the contracts (always), and the real providers' responses (only when `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` are set). Exit code 1 on drift. |
-| `tests/test_mock.py` | The offline suite a consuming app's CI would run: schema validity, determinism, streaming shape — zero network, zero cost. |
+| [`schemas.py`](schemas.py) | Pydantic contracts for OpenAI chat-completion (+ streaming chunk) and Anthropic messages responses — the single source of truth for "what a valid response looks like". |
+| [`server.py`](server.py) | FastAPI mock server. Deterministic replies, correct response envelopes built from `schemas.py`, SSE streaming for the OpenAI endpoint, `/health` probe. |
+| [`drift_check.py`](drift_check.py) | Validates the mock's responses against the contracts (always), and the real providers' responses (only when `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` are set). Exit code 1 on drift. |
+| [`tests/test_mock.py`](tests/test_mock.py) | The offline suite a consuming app's CI would run: schema validity, determinism, streaming shape — zero network, zero cost. |
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    subgraph Your CI - offline, free
-        T[test suite] -->|HTTP| M[mock server<br/>server.py]
-        M -->|responses built from| S[schema contracts<br/>schemas.py]
-    end
-    subgraph One scheduled job - real keys
-        D[drift_check.py] -->|probe| M
-        D -->|same probe| P[real provider APIs]
-        D -->|validate both against| S
-        D -->|drift detected| U[update schemas,<br/>ship patch release]
-    end
-```
+![Local mock server for LLM APIs · Architecture and data flow](docs/architecture.svg)
 
 ## Run
 
