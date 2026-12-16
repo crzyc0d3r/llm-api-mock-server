@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="791" height="688" viewBox="0 0 791 688" role="img" aria-labelledby="title description">
+  <title id="title">Local mock server for LLM APIs · Architecture and data flow</title>
+  <desc id="description">test suite → mock server server.py (HTTP). mock server server.py → schema contracts schemas.py (responses built from). drift_check.py → mock server server.py (probe). drift_check.py → real provider APIs (same probe). drift_check.py → schema contracts schemas.py (validate both against). drift_check.py → update schemas, ship patch release (drift detected).</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-code" class="glyph"><path d="M14 12 3 24l11 12m20-24 11 12-11 12M29 6 19 42"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-loop" class="glyph"><path d="M5 20a19 19 0 0 1 35-7l2 4m0-12v12H30m13 11a19 19 0 0 1-35 7l-2-4m0 12V31h12"/></g>
+  </defs>
+  <rect x="1" y="1" width="789" height="686" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <rect class="panel" x="383" y="8" width="299" height="619.01" rx="17"/>
+    <rect class="panel" x="8" y="8" width="268" height="491.01" rx="17"/>
+    <g class="gray"><path d="M100.65,138.3 C98.58,156.8 98.46,179.87 106,199 107.49,202.79 109.35,206.48 111.48,210.05" class="edge-bg"/><path d="M100.65,138.3 C98.58,156.8 98.46,179.87 106,199 107.49,202.79 109.35,206.48 111.48,210.05" class="edge"/><polygon class="arrow" points="114.39,207.93 117.32,218.44 108.48,212.05"/></g>
+    <g class="gray"><path d="M120.32,298.42 C114.88,305.36 110.12,312.97 107,321 97.49,345.44 100.16,354.69 107,380 107.88,383.25 108.98,386.49 110.24,389.7" class="edge-bg"/><path d="M120.32,298.42 C114.88,305.36 110.12,312.97 107,321 97.49,345.44 100.16,354.69 107,380 107.88,383.25 108.98,386.49 110.24,389.7" class="edge"/><polygon class="arrow" points="113.51,388.18 114.56,399.04 106.96,391.2"/></g>
+    <g class="gray"><path d="M402.08,119.58 C323.9,131.84 225.43,149.2 210,161 194.53,172.83 183.74,190.96 176.37,208.42" class="edge-bg"/><path d="M402.08,119.58 C323.9,131.84 225.43,149.2 210,161 194.53,172.83 183.74,190.96 176.37,208.42" class="edge"/><polygon class="arrow" points="179.82,209.51 172.78,217.86 173.08,206.95"/></g>
+    <g class="gray"><path d="M496.99,138.29 C491.55,190.29 484,293.76 498,380 498.69,384.26 499.64,388.61 500.75,392.95" class="edge-bg"/><path d="M496.99,138.29 C491.55,190.29 484,293.76 498,380 498.69,384.26 499.64,388.61 500.75,392.95" class="edge"/><polygon class="arrow" points="504.19,391.86 503.63,402.75 497.27,393.89"/></g>
+    <g class="gray"><path d="M449,138.45 C418.35,159.85 380.18,189.62 352,222 298.65,283.3 319.07,324.2 260,380 254.27,385.41 247.97,390.45 241.34,395.12" class="edge-bg"/><path d="M449,138.45 C418.35,159.85 380.18,189.62 352,222 298.65,283.3 319.07,324.2 260,380 254.27,385.41 247.97,390.45 241.34,395.12" class="edge"/><polygon class="arrow" points="243.79,397.81 233.2,400.46 239.83,391.79"/></g>
+    <g class="red"><path d="M549.25,138.27 C574.91,159.01 603.98,188.16 618,222 630.93,253.21 627.63,265.62 618,298 614.52,309.7 606.48,309.31 603,321 595.53,346.14 589.52,357.51 603,380 614.14,398.59 634.86,384.41 646,403 667.93,439.6 667.81,462.33 646,499.01 640.9,507.58 634.32,515.16 626.84,521.84" class="edge-bg"/><path d="M549.25,138.27 C574.91,159.01 603.98,188.16 618,222 630.93,253.21 627.63,265.62 618,298 614.52,309.7 606.48,309.31 603,321 595.53,346.14 589.52,357.51 603,380 614.14,398.59 634.86,384.41 646,403 667.93,439.6 667.81,462.33 646,499.01 640.9,507.58 634.32,515.16 626.84,521.84" class="edge"/><polygon class="arrow" points="629.11,524.64 618.81,528.24 624.62,519"/></g>
+    <rect fill="var(--cluster)" x="40.5" y="12" width="203" height="34" rx="8"/><text x="142" y="34.6" class="head">Your CI - offline, free</text>
+    <rect fill="var(--cluster)" x="395.5" y="12" width="274" height="34" rx="8"/><text x="532.5" y="34.6" class="head">One scheduled job - real keys</text>
+    <g class="ink"><rect class="node" x="29.5" y="70" width="155" height="68" rx="14"/><circle class="well" cx="60.5" cy="104" r="20"/><use xlink:href="#i-doc" transform="translate(47.3,90.8) scale(.55)"/><text x="128" y="110" class="main">test suite</text></g>
+    <g class="blue"><rect class="node" x="71" y="222" width="182" height="76" rx="14"/><circle class="well" cx="102" cy="260" r="20"/><use xlink:href="#i-code" transform="translate(88.8,246.8) scale(.55)"/><text x="183" y="254.5" class="main">mock server</text><text x="183" y="277.5" class="sub">server.py</text></g>
+    <g class="blue"><rect class="node" x="28.5" y="403.01" width="227" height="76" rx="14"/><circle class="well" cx="59.5" cy="441.01" r="20"/><use xlink:href="#i-code" transform="translate(46.3,427.81) scale(.55)"/><text x="163" y="435.51" class="main">schema contracts</text><text x="163" y="458.51" class="sub">schemas.py</text></g>
+    <g class="ink"><rect class="node" x="402.5" y="70" width="197" height="68" rx="14"/><circle class="well" cx="433.5" cy="104" r="20"/><use xlink:href="#i-code" transform="translate(420.3,90.8) scale(.55)"/><text x="522" y="110" class="main">drift_check.py</text></g>
+    <g class="green"><rect class="node" x="403" y="407.01" width="230" height="68" rx="14"/><circle class="well" cx="434" cy="441.01" r="20"/><use xlink:href="#i-check" transform="translate(420.8,427.81) scale(.55)"/><text x="539" y="447.01" class="main">real provider APIs</text></g>
+    <g class="violet"><rect class="node" x="403" y="531.01" width="232" height="76" rx="14"/><circle class="well" cx="434" cy="569.01" r="20"/><use xlink:href="#i-loop" transform="translate(420.8,555.81) scale(.55)"/><text x="540" y="563.51" class="main">update schemas,</text><text x="540" y="586.51" class="sub">ship patch release</text></g>
+    <g class="gray"><rect class="pill" x="110" y="165" width="64" height="30" rx="10"/><text x="142" y="185.6" class="badge">HTTP</text></g>
+    <g class="gray"><rect class="pill" x="111" y="325" width="139" height="51" rx="10"/><text x="180.5" y="345.6" class="badge">responses built</text><text x="180.5" y="366.6" class="badge">from</text></g>
+    <g class="gray"><rect class="pill" x="214" y="165" width="69" height="30" rx="10"/><text x="248.5" y="185.6" class="badge">probe</text></g>
+    <g class="gray"><rect class="pill" x="494.87" y="245" width="113" height="30" rx="10"/><text x="551.37" y="265.6" class="badge">same probe</text></g>
+    <g class="gray"><rect class="pill" x="356" y="234.5" width="124" height="51" rx="10"/><text x="418" y="255.1" class="badge">validate both</text><text x="418" y="276.1" class="badge">against</text></g>
+    <g class="red"><rect class="pill" x="607" y="335.5" width="128" height="30" rx="10"/><text x="671" y="356.1" class="badge">drift detected</text></g>
+  </g>
+</svg>
